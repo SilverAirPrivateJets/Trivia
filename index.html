@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Silver Air trivia</title>
+<meta name="claude:search" content="A timed multiple choice trivia game about Silver Air Private Jets for employees. Players answer questions on company history, the fleet, people, benefits and aviation, earn points and streaks, and get a pilot rank at the end. Styled in the Silver Air brand: white page, flat orange header block with a white compass motif, thin ink rules and square corners.">
+<style>
+:root{color-scheme:light;--orange:#FD9600;--orange-2:#FF6A00;--ink:#0F1724;--black:#000;--white:#fff;--paper:#FFFBFB;--g10:#D9D9D9;--g2:#CECFCB;--g60:#626262;--silver:#939598;--cyan:#009CDD;
+--fh:"Zodiak",Georgia,"Times New Roman",serif;--fb:"Gotham","Helvetica Neue",Helvetica,Arial,sans-serif;--fl:Helvetica,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--white);color:var(--black);font:350 17px/1.55 var(--fb);overflow-x:clip}
+h1,h2,.zd{font-family:var(--fh);font-weight:400;letter-spacing:-.02em;line-height:1.05;margin:0;color:var(--ink)}
+.lb{font-family:var(--fl);font-size:13px;letter-spacing:-.028em;line-height:1.2;text-transform:uppercase}
+button{font:inherit;color:inherit;cursor:pointer;border-radius:0}
+button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{border-bottom:1px solid var(--ink)}
+.bar{max-width:960px;margin:0 auto;padding:18px 16px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{width:220px;height:auto;color:var(--silver);display:block}
+.hud{display:flex;gap:22px;color:var(--ink)}
+.hud b{font-family:var(--fb);font-weight:700;font-size:15px;color:var(--orange);margin-inline-start:6px;letter-spacing:0;text-transform:none}
+</style>
+<header>
+ <div class="bar">
+  <svg class="logo" viewBox="0 0 670 88.264" role="img" aria-label="Silver Air Private Jets"><g fill="currentColor">
+  <path d="M 301.891 18.561 L 313.479 0 L 194.152 23.789 C 186.727 10.811 172.758 2.059 156.737 2.059 C 140.715 2.059 126.746 10.811 119.321 23.789 L 0 0 L 11.588 18.561 L 115.47 32.744 C 114.706 35.29 114.163 37.937 113.881 40.659 L 20.24 31.811 L 30.884 49.099 L 114.005 50.621 C 114.395 53.71 115.108 56.697 116.115 59.542 L 42.07 59.011 L 52.402 74.873 L 121.374 69.771 C 129.161 80.944 142.095 88.264 156.742 88.264 C 171.389 88.264 184.323 80.944 192.11 69.771 L 261.082 74.868 L 271.415 59.005 L 197.37 59.537 C 198.376 56.691 199.089 53.704 199.479 50.615 L 282.601 49.093 L 293.238 31.805 L 199.598 40.653 C 199.315 37.932 198.772 35.284 198.009 32.733 L 301.891 18.55 L 301.891 18.561 Z M 156.821 80.565 C 137.322 80.565 121.515 64.753 121.515 45.247 C 121.515 25.74 137.322 9.928 156.821 9.928 C 176.321 9.928 192.127 25.74 192.127 45.247 C 192.127 64.753 176.321 80.565 156.821 80.565 Z"/>
+  <path d="M 169.008 40.007 L 143.056 40.007 L 143.056 31.063 L 170.309 31.063 L 170.309 35.793 L 178.854 33.784 L 178.854 32.919 C 178.854 29.502 178.113 27.126 176.632 25.791 C 175.15 24.45 172.452 23.782 168.539 23.782 L 144.911 23.782 C 140.868 23.782 138.136 24.478 136.722 25.87 C 135.303 27.262 134.596 29.847 134.596 33.632 L 134.596 38.242 C 134.596 42.021 135.303 44.612 136.722 46.004 C 138.142 47.396 140.868 48.092 144.911 48.092 L 170.863 48.092 L 170.863 57.584 L 141.45 57.584 L 141.45 52.663 L 132.905 54.433 L 132.905 55.576 C 132.905 59.355 133.618 61.946 135.048 63.338 C 136.479 64.73 139.228 65.425 143.299 65.425 L 169.014 65.425 C 173.086 65.425 175.834 64.73 177.265 63.338 C 178.696 61.946 179.408 59.361 179.408 55.576 L 179.408 49.862 C 179.408 46.078 178.69 43.492 177.265 42.101 C 175.834 40.709 173.086 40.013 169.014 40.013 L 169.008 40.007 Z"/>
+  </g><g fill="currentColor" transform="translate(341.449 11.124)">
+  <path d="M 24.607 4.78 L 6.68 4.78 L 6.68 10.665 L 23.75 10.665 C 26.427 10.665 28.239 11.124 29.175 12.034 C 30.112 12.953 30.589 14.649 30.589 17.141 L 30.589 20.896 C 30.589 23.379 30.12 25.084 29.175 26.003 C 28.23 26.922 26.427 27.373 23.75 27.373 L 6.839 27.373 C 4.162 27.373 2.35 26.913 1.414 26.003 C 0.468 25.084 0 23.388 0 20.896 L 0 20.145 L 5.619 18.979 L 5.619 22.221 L 24.969 22.221 L 24.969 15.975 L 7.899 15.975 C 5.239 15.975 3.446 15.515 2.509 14.605 C 1.573 13.686 1.113 11.99 1.113 9.507 L 1.113 6.476 C 1.113 3.994 1.582 2.288 2.509 1.37 C 3.446 0.451 5.239 0 7.899 0 L 23.441 0 C 26.012 0 27.788 0.442 28.76 1.325 C 29.732 2.209 30.227 3.773 30.227 6.017 L 30.227 6.583 L 24.607 7.908 L 24.607 4.78 Z"/>
+  <path d="M 44.107 27.373 L 44.107 0.116 L 50.451 0.116 L 50.451 27.373 L 44.107 27.373 Z"/>
+  <path d="M 65.021 27.373 L 65.021 0.116 L 71.365 0.116 L 71.365 22.24 L 91.81 22.24 L 91.81 27.373 L 65.021 27.373 Z"/>
+  <path d="M 105.134 27.373 L 89.38 0.116 L 96.625 0.116 L 107.661 19.819 L 118.184 0.116 L 124.501 0.116 L 109.516 27.373 L 105.134 27.373 Z"/>
+  <path d="M 132.639 27.373 L 132.639 0.116 L 160.542 0.116 L 160.542 4.754 L 138.983 4.754 L 138.983 10.842 L 151.565 10.842 L 151.565 15.481 L 138.983 15.481 L 138.983 22.24 L 160.798 22.24 L 160.798 27.373 L 132.639 27.373 Z"/>
+  <path d="M 172.841 27.373 L 172.841 0.116 L 196.149 0.116 C 198.314 0.116 199.887 0.531 200.859 1.361 C 201.83 2.192 202.316 3.544 202.316 5.399 L 202.316 11.796 C 202.316 13.634 201.83 14.977 200.859 15.816 C 199.887 16.656 198.323 17.08 196.149 17.08 L 192.588 17.08 L 205.17 27.365 L 196.07 27.365 L 185.087 17.08 L 179.079 17.08 L 179.079 27.365 L 172.841 27.365 L 172.841 27.373 Z M 193.348 4.834 L 179.088 4.834 L 179.088 12.415 L 193.348 12.415 C 194.444 12.415 195.195 12.256 195.601 11.938 C 196.008 11.62 196.211 11.054 196.211 10.25 L 196.211 6.981 C 196.211 6.186 196.008 5.638 195.601 5.32 C 195.195 5.002 194.444 4.843 193.348 4.843 L 193.348 4.834 Z"/>
+  <path d="M 228.806 27.373 L 244.224 0.116 L 250.338 0.116 L 265.969 27.373 L 258.847 27.373 L 255.569 21.418 L 238.296 21.418 L 235.124 27.373 L 228.806 27.373 Z M 240.999 16.488 L 252.936 16.488 L 247.06 5.399 L 240.999 16.488 Z"/>
+  <path d="M 275.166 27.373 L 275.166 0.116 L 281.51 0.116 L 281.51 27.373 L 275.166 27.373 Z"/>
+  <path d="M 296.221 27.373 L 296.221 0.116 L 319.53 0.116 C 321.694 0.116 323.267 0.531 324.239 1.361 C 325.211 2.192 325.697 3.544 325.697 5.399 L 325.697 11.796 C 325.697 13.634 325.211 14.977 324.239 15.816 C 323.267 16.656 321.703 17.08 319.53 17.08 L 315.969 17.08 L 328.551 27.365 L 319.45 27.365 L 308.468 17.08 L 302.459 17.08 L 302.459 27.365 L 296.221 27.365 L 296.221 27.373 Z M 316.72 4.834 L 302.459 4.834 L 302.459 12.415 L 316.72 12.415 C 317.816 12.415 318.575 12.256 318.973 11.938 C 319.38 11.62 319.583 11.054 319.583 10.25 L 319.583 6.981 C 319.583 6.186 319.38 5.638 318.973 5.32 C 318.567 5.002 317.816 4.843 316.72 4.843 L 316.72 4.834 Z"/>
+  <path d="M 39 48.977 L 47.871 48.977 C 52.297 48.977 54.577 51.036 54.577 54.031 C 54.577 55.065 54.374 55.992 53.976 56.797 C 52.845 59.209 50.336 60.463 45.936 60.463 L 40.838 60.463 L 39.733 65.712 L 35.439 65.712 L 39.009 48.977 L 39 48.977 Z M 42.569 52.317 L 41.536 57.141 L 46.006 57.141 C 48.348 57.141 49.496 56.593 50.027 55.56 C 50.203 55.233 50.283 54.826 50.283 54.402 C 50.283 52.997 49.249 52.317 46.837 52.317 L 42.569 52.317 Z"/>
+  <path d="M 64.8 59.986 L 63.589 65.712 L 59.295 65.712 L 62.865 48.977 L 72.416 48.977 C 77.47 48.977 79.431 51.142 79.431 53.881 C 79.431 54.711 79.228 55.568 78.901 56.293 C 78.071 58.025 76.365 59.209 73.847 59.712 L 77.797 65.72 L 73.176 65.72 L 69.58 59.995 L 64.808 59.995 L 64.8 59.986 Z M 66.434 52.343 L 65.506 56.743 L 70.834 56.743 C 72.92 56.743 74.298 56.213 74.784 55.286 C 74.908 55.012 75.014 54.658 75.014 54.278 C 75.014 52.997 74.006 52.343 71.771 52.343 L 66.434 52.343 Z"/>
+  <path d="M 88.426 48.977 L 92.72 48.977 L 89.15 65.712 L 84.856 65.712 L 88.426 48.977 Z"/>
+  <path d="M 103.835 48.977 L 107.228 61.365 L 107.281 61.365 L 115.472 48.977 L 120.393 48.977 L 108.73 65.818 L 104.206 65.818 L 99.355 48.977 L 103.835 48.977 Z"/>
+  <path d="M 136.977 65.711 L 136.147 62.698 L 126.649 62.698 L 124.563 65.711 L 119.863 65.711 L 131.879 48.87 L 136.5 48.87 L 141.404 65.711 L 136.977 65.711 Z M 133.434 52.82 L 128.707 59.676 L 135.343 59.676 L 133.487 52.82 L 133.434 52.82 Z"/>
+  <path d="M 147.545 48.977 L 166.188 48.977 L 165.437 52.52 L 158.227 52.52 L 155.409 65.712 L 151.185 65.712 L 154.004 52.52 L 146.794 52.52 L 147.545 48.977 Z"/>
+  <path d="M 173.053 48.977 L 189.337 48.977 L 188.613 52.343 L 176.552 52.343 L 175.845 55.71 L 185.096 55.71 L 184.442 58.776 L 175.191 58.776 L 174.414 62.345 L 186.474 62.345 L 185.768 65.712 L 169.484 65.712 L 173.053 48.977 Z"/>
+  <path d="M 220.642 48.977 L 218.583 58.802 C 218.026 61.444 217.125 63.299 215.897 64.404 C 214.669 65.508 212.805 66.065 210.366 66.065 C 207.627 66.065 204.738 65.084 202.423 63.379 L 204.455 60.083 C 206.364 61.515 208.581 62.345 210.41 62.345 C 211.594 62.345 212.469 62.018 213.052 61.391 C 213.626 60.764 214.086 59.58 214.43 57.901 L 216.339 48.977 L 220.642 48.977 Z"/>
+  <path d="M 229.106 48.977 L 245.39 48.977 L 244.666 52.343 L 232.605 52.343 L 231.898 55.71 L 241.149 55.71 L 240.495 58.776 L 231.245 58.776 L 230.467 62.345 L 242.528 62.345 L 241.821 65.712 L 225.537 65.712 L 229.106 48.977 Z"/>
+  <path d="M 251.831 48.977 L 270.474 48.977 L 269.723 52.52 L 262.513 52.52 L 259.694 65.712 L 255.471 65.712 L 258.29 52.52 L 251.08 52.52 L 251.831 48.977 Z"/>
+  <path d="M 293.385 50.885 L 291.627 53.951 C 289.489 52.74 286.396 52.016 284.011 52.016 C 281.802 52.016 280.415 52.59 280.415 53.624 C 280.415 54.074 280.741 54.428 281.369 54.702 C 281.996 54.976 283.224 55.276 285.009 55.603 C 289.833 56.504 292.298 57.741 292.298 60.577 C 292.298 64.324 288.605 66.029 283.834 66.029 C 280.017 66.029 276.5 64.969 273.806 63.44 L 275.564 60.295 C 278.206 61.832 281.342 62.61 284.028 62.61 C 286.714 62.61 287.898 62.035 287.898 61.002 C 287.898 60.524 287.598 60.144 286.997 59.897 C 286.396 59.65 285.265 59.367 283.604 59.093 C 281.015 58.616 279.107 58.042 277.87 57.308 C 276.642 56.601 276.014 55.55 276.014 54.145 C 276.014 50.726 279.231 48.641 284.108 48.641 C 287.828 48.641 290.947 49.542 293.385 50.876 L 293.385 50.885 Z"/>
+  </g></svg>
+  <div class="hud lb" id="hud" hidden><span>Score<b id="sc">0</b></span><span>Streak<b id="st">0</b></span><span id="qn"></span></div>
+ </div>
+</header>
+
+<style>
+main{max-width:960px;margin:0 auto;padding:0 16px 56px}
+.block{background:var(--orange);color:var(--paper);margin:0 -16px;position:relative;overflow:hidden;min-height:clamp(220px,38vw,340px);display:flex;align-items:flex-end;padding:24px 16px}
+@media(min-width:992px){.block{margin:0}}
+.block svg{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(720px,120%);height:auto;color:var(--white)}
+.block .lb{position:relative;color:var(--paper)}
+.intro{border-left:1px solid var(--ink);border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:32px 24px 36px;display:grid;gap:20px}
+@media(max-width:991px){.intro{margin:0 -16px;border-left:0;border-right:0}}
+@media(max-width:600px){.intro{padding:24px 16px 28px}}
+.intro h1{font-size:clamp(36px,6vw,56px)}
+.intro p{margin:0;max-width:60ch;color:var(--g60)}
+.go{background:var(--orange);color:var(--white);border:1px solid transparent;min-height:56px;padding:12px 32px;font-family:var(--fb);font-weight:350;font-size:19px;line-height:1.2;justify-self:start;transition:background .16s ease}
+.go:hover{background:var(--orange-2)}
+.go:active{opacity:.85}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.ghost:hover{background:var(--ink);color:var(--white)}
+@media(max-width:600px){.go{justify-self:stretch}}
+</style>
+<main>
+<section id="start">
+ <div class="block">
+  <svg viewBox="0 0 594 333.5" aria-hidden="true"><path fill="currentColor" d="M 297.5 0 L 297.5 36.501 C 363.898 36.61 425.187 58.507 474.598 95.426 L 540.5 46 L 541.1 46.8 L 475.43 96.052 C 547.437 150.247 594 236.436 594 333.5 L 593 333.5 C 593 236.658 546.493 150.679 474.596 96.677 L 297.5 229.499 L 297.5 233 L 296.5 233 L 296.5 37.501 C 229.983 37.611 168.612 59.661 119.236 96.802 L 295.5 229 L 294.9 229.8 L 118.405 97.429 C 47.076 151.475 1 237.107 1 333.5 L 0 333.5 C 0 236.884 46.133 151.044 117.573 96.805 L 50.9 46.8 L 51.5 46 L 118.403 96.177 C 167.986 58.805 229.653 36.611 296.5 36.501 L 296.5 0 L 297.5 0 Z M 297.5 228.249 L 473.763 96.053 C 424.56 59.365 363.568 37.61 297.5 37.501 L 297.5 228.249 Z"/></svg>
+  <span class="lb">Silver Air trivia</span>
+ </div>
+ <div class="intro">
+  <h1>Think You Know Silver Air?</h1>
+  <p>Company history, the fleet, our people and a little aviation. You have 40 seconds per question. Faster answers earn bonus points, three correct in a row adds a streak bonus, and a wrong answer costs 50 points. Finish to see your rank, from Student Pilot to Captain.</p>
+  <button class="go" id="play">Silver Speed HQ, Click Here for Takeoff</button>
+ </div>
+</section>
+
+<style>
+#game{padding-top:28px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;color:var(--ink)}
+.track{height:4px;background:var(--g10);margin-bottom:28px}
+.track i{display:block;height:100%;background:var(--orange);width:100%;transition:width .25s linear}
+#q{font-size:clamp(28px,4.4vw,40px);margin-bottom:24px}
+.ans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:640px){.ans{grid-template-columns:1fr}}
+.ans button{background:var(--white);border:1px solid var(--ink);padding:16px 18px;text-align:start;font-family:var(--fb);font-weight:350;font-size:17px;min-height:68px;display:flex;gap:14px;align-items:center;transition:background .16s ease,color .16s ease}
+.ans button:hover:not(:disabled){background:var(--ink);color:var(--white)}
+.ans button:hover:not(:disabled) .k{color:var(--orange)}
+.ans .k{font-family:var(--fl);font-size:13px;letter-spacing:-.028em;color:var(--silver);flex:none;width:16px}
+.ans .t{flex:1}
+.ans .tag{font-family:var(--fl);font-size:12px;text-transform:uppercase;letter-spacing:-.028em;flex:none}
+.ans .right{background:var(--ink);color:var(--white)}
+.ans .right .k,.ans .right .tag{color:var(--orange)}
+.ans .wrong{background:var(--g2);border-color:var(--g60)}
+.ans .wrong .t{text-decoration:line-through}
+.ans button:disabled{cursor:default}
+.fb{margin-top:24px;border:1px solid var(--ink);display:grid;grid-template-columns:8px minmax(0,1fr)}
+.fb::before{content:"";background:var(--orange)}
+.fb div{padding:18px 20px}
+.fb h2{font-size:28px;margin-bottom:6px}
+.fb p{margin:0;color:var(--g60)}
+.next{margin-top:20px}
+</style>
+<section id="game" hidden>
+ <div class="meta lb"><span id="cat"></span><span id="tl"></span></div>
+ <div class="track"><i id="tb"></i></div>
+ <h2 id="q"></h2>
+ <div class="ans" id="ans"></div>
+ <div class="fb" id="fb" hidden><div><h2 id="fbh"></h2><p id="fbt"></p></div></div>
+ <button class="go next" id="nx" hidden>Next question</button>
+</section>
+
+<style>
+#end{padding-top:28px}
+.res{border:1px solid var(--ink)}
+.res .top{background:var(--orange);color:var(--paper);padding:24px}
+.res .top .lb{color:var(--paper)}
+.res .big{font-family:var(--fh);font-size:clamp(72px,14vw,128px);line-height:.9;letter-spacing:-.02em;margin-top:12px;color:var(--white)}
+.res .body{padding:24px;display:grid;gap:12px}
+.rank{font-size:clamp(30px,5vw,44px)}
+#rkt{margin:0;color:var(--g60);max-width:60ch}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
+.stats div{padding:18px 24px;border-right:1px solid var(--ink)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font-family:var(--fh);font-weight:400;font-size:34px;color:var(--ink);letter-spacing:-.02em}
+@media(max-width:520px){.stats div{padding:14px 12px}.stats b{font-size:26px}}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.miss{margin-top:36px}
+.miss h2{font-size:30px;margin-bottom:12px}
+.miss ol{margin:0;padding:0;list-style:none;border-top:1px solid var(--ink)}
+.miss li{padding:14px 0;border-bottom:1px solid var(--g10);display:grid;gap:4px}
+.miss li span{font-family:var(--fb);font-weight:500;color:var(--ink)}
+</style>
+<section id="end" hidden>
+ <div class="res">
+  <div class="top"><span class="lb">Flight complete</span><div class="big" id="fs">0</div></div>
+  <div class="body"><h2 class="rank" id="rk"></h2><p id="rkt"></p></div>
+  <div class="stats lb" id="sts"></div>
+ </div>
+ <div class="row"><button class="go" id="again">Fly again</button></div>
+ <div class="miss" id="ms"></div>
+</section>
+</main>
+
+<script>
+{
+const Q=[
+["History","On what date was Silver Air founded?",["October 21, 2008","March 3, 2008","October 21, 2009","January 15, 2008"],"Silver Air was founded on October 21, 2008."],
+["History","Around 2015, after a year of restructuring, about how many airplanes did Silver Air operate?",["15","8","24","32"],"A 2015 profile described a company with only 15 airplanes going into growth mode."],
+["BBJ","The BBJ Silver Air signed in March 2020 was the world's first BBJ to feature what?",["Gogo 2Ku high speed internet","Starlink internet","An onboard gym","A dedicated crew rest suite"],"It was billed as the first BBJ with Gogo 2Ku global high speed internet."],
+["Fleet","Which aircraft type has Silver Air never managed?",["Pilatus PC24","Falcon 2000 EASy","Gulfstream G450","Hawker 4000"],"Silver Air has managed the Falcon 2000 EASy, Gulfstream G450 and Hawker 4000, but never a Pilatus PC24."],
+["Fun","Which company does the general public often confuse with Silver Air?",["Silver Airways","Silver Aero","Silver Where","Silver Airco"],"Silver Airways was a Florida regional airline that started flying in 2011 and stopped all flights in June 2025. A different company entirely."],
+["Benefits","What percent does Silver Air match on our 401k?",["5%","2%","3%","4%"],"Silver Air matches 5% on the 401k."],
+["Safety","What was the date of Silver Air's first Safety Standdown meeting?",["9/9/2026","9/16/2026","9/2/2026","8/8/2026"],"The first Safety Standdown was held on 9/9/2026."],
+["History","What was the tail number of Silver Air's first aircraft?",["N801PJ","N901JP","N810JP","N910PJ"],"Silver Air's very first aircraft was N801PJ."],
+["People","Not counting the executive team, who is Silver Air's longest tenured employee?",["Brian Monette","Austin Razor","Yesenia Baez","Curtis Warn"],"Brian Monette holds the title for longest tenure outside the executive team."],
+["Fleet","How many flight hours did the Silver Air fleet fly from December 1, 2025 to December 1, 2026?",["5,694.8","5,649.8","5,964.8","5,469.8"],"The fleet logged 5,694.8 flight hours over those twelve months."],
+["Training","How many SIM training events did Silver Air have in 2026?",["69","61","59","79"],"Our pilots completed 69 SIM training events in 2026."],
+["History","Where did the founders set up shop on day one?",["A storage room at Atlantic Aviation","A conference room at Signature","A hangar office at Van Nuys","A spare bedroom in Goleta"],"Silver Air launched in 2008 with the founders working out of a storage room at Atlantic Aviation in Santa Barbara."],
+["History","In what month and year did the Santa Barbara office move to its current home at 225 State Street?",["July 2022","January 2022","March 2022","December 2022"],"The team announced it was operating from the new downtown headquarters in July 2022, complete with a grand opening and State of the Company address."],
+["People","What famous Santa Barbara restaurant did cofounder James Maxwell own before Silver Air?",["Sandbar","The Lark","Brophy Bros","Joe's Cafe"],"Before cofounding Silver Air, James Maxwell owned Sandbar in Santa Barbara."],
+["Aviation","Where is Gulfstream headquartered?",["Savannah, Georgia","Wichita, Kansas","Long Beach, California","Dallas, Texas"],"Gulfstream calls Savannah home."]
+];
+const $=id=>document.getElementById(id);
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const T=40;
+let set=[],i=0,score=0,streak=0,best=0,right=0,miss=[],left=0,tick=null,locked=false;
+const show=s=>['start','game','end'].forEach(k=>$(k).hidden=k!==s);
+function start(){set=sh(Q);i=0;score=0;streak=0;best=0;right=0;miss=[];$('hud').hidden=false;upd();show('game');ask();window.scrollTo(0,0)}
+function upd(){$('sc').textContent=score;$('st').textContent=streak;$('qn').textContent=`Q ${Math.min(i+1,set.length)} of ${set.length}`}
+function ask(){
+ locked=false;const [c,q,opts]=set[i];const good=opts[0];
+ $('cat').textContent=c;$('q').textContent=q;$('fb').hidden=true;$('nx').hidden=true;upd();
+ const o=sh(opts);
+ $('ans').innerHTML=o.map((t,k)=>`<button><span class="k">${'ABCD'[k]}</span><span class="t"></span><span class="tag"></span></button>`).join('');
+ $('ans').querySelectorAll('button').forEach((b,k)=>{b.querySelector('.t').textContent=o[k];b.onclick=()=>answer(o[k]===good,b,good)});
+ clearInterval(tick);left=T;$('tb').style.width='100%';$('tl').textContent=left+' sec';
+ tick=setInterval(()=>{left--;$('tl').textContent=Math.max(left,0)+' sec';$('tb').style.width=(left/T*100)+'%';if(left<=0){clearInterval(tick);answer(false,null,good,true)}},1000);
+}
+function answer(ok,btn,good,timeout){
+ if(locked)return;locked=true;clearInterval(tick);
+ $('ans').querySelectorAll('button').forEach(b=>{b.disabled=true;if(b.querySelector('.t').textContent===good){b.classList.add('right');b.querySelector('.tag').textContent='Correct'}});
+ let pts=0;
+ if(ok){streak++;right++;best=Math.max(best,streak);pts=100+Math.round(left/T*50)+(streak>=3?25:0);score+=pts}
+ else{streak=0;score=Math.max(0,score-50);if(btn){btn.classList.add('wrong');btn.querySelector('.tag').textContent='Your answer'}miss.push(set[i])}
+ $('fbh').textContent=ok?`Correct, plus ${pts}${streak>=3?' with streak bonus':''}`:timeout?'Time is up, minus 50':'Not quite, minus 50';
+ $('fbt').textContent=(ok?'':'Answer: '+good+'. ')+set[i][3];
+ $('fb').hidden=false;$('nx').hidden=false;$('nx').textContent=i===set.length-1?'See results':'Next question';$('nx').focus();upd();
+}
+const ranks=[[.9,'Captain','You could brief the whole company on Silver Air history.'],[.7,'First Officer','Strong showing. A few more hours in the logbook and you are in the left seat.'],[.5,'Cabin Lead','Solid knowledge with a few gaps to close on the next flight.'],[.3,'Ground Crew','You know your way around the ramp. Time for some ground school.'],[0,'Student Pilot','Everyone starts somewhere. Fly again and you will be soloing soon.']];
+function finish(){
+ show('end');$('hud').hidden=true;window.scrollTo(0,0);const p=right/set.length;const r=ranks.find(x=>p>=x[0]);
+ $('fs').textContent=score;$('rk').textContent=r[1];$('rkt').textContent=r[2];
+ $('sts').innerHTML=[['Correct',`${right}/${set.length}`],['Best streak',best],['Accuracy',Math.round(p*100)+'%']].map(([a,b])=>`<div><b>${b}</b>${a}</div>`).join('');
+ $('ms').innerHTML=miss.length?'<h2>Review the Ones You Missed</h2><ol>'+miss.map(()=>'<li></li>').join('')+'</ol>':'';
+ $('ms').querySelectorAll('li').forEach((li,k)=>{const m=miss[k];li.append(m[1]);const s=document.createElement('span');s.textContent=m[2][0];li.append(s)});
+}
+$('play').onclick=start;$('again').onclick=start;
+$('nx').onclick=()=>{i++;if(i<set.length)ask();else finish()};
+document.addEventListener('keydown',e=>{if($('game').hidden)return;const k='abcd1234'.indexOf(e.key.toLowerCase());if(k>=0&&!locked){const b=$('ans').querySelectorAll('button')[k%4];b&&b.click()}});
+}
+</script>
+</body>
+</html>
