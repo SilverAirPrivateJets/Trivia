@@ -86,8 +86,30 @@ main{max-width:960px;margin:0 auto;padding:0 16px 56px}
   <p>Company history, the fleet, our people and a little aviation. You have 40 seconds per question. Faster answers earn bonus points, three correct in a row adds a streak bonus, and a wrong answer costs 50 points. Finish to see your rank, from Student Pilot to Captain.</p>
   <button class="go" id="play">Silver Speed HQ, Click Here for Takeoff</button>
  </div>
+ <div class="lbd"><h2>Leaderboard</h2><div id="lb1"><p class="empty">Loading scores</p></div></div>
 </section>
 
+<style>
+.lbd{margin-top:36px}
+.lbd h2{font-size:30px;margin-bottom:12px}
+.lbd ol{margin:0;padding:0;list-style:none;border-top:1px solid var(--ink)}
+.lbd li{display:grid;grid-template-columns:40px minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--g10)}
+.lbd li .n{font-family:var(--fl);font-size:13px;color:var(--g60)}
+.lbd li .p{font-weight:500;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbd li .c{font-family:var(--fl);font-size:13px;color:var(--g60)}
+.lbd li .s{font-family:var(--fh);font-size:22px;color:var(--ink);min-width:3.5ch;text-align:end}
+.lbd li.top .n{color:var(--orange);font-weight:700}
+.lbd li.me{background:var(--g2)}
+.lbd .empty{margin:0;padding:14px 0;color:var(--g60);border-top:1px solid var(--ink)}
+@media(max-width:480px){.lbd li{grid-template-columns:28px minmax(0,1fr) auto;gap:10px}.lbd li .c{display:none}}
+.save{margin-top:28px;border:1px solid var(--ink);padding:20px;display:grid;gap:10px}
+.save label{font-family:var(--fl);font-size:13px;text-transform:uppercase;letter-spacing:-.028em;color:var(--ink)}
+.save .f{display:flex;gap:10px;flex-wrap:wrap}
+.save input{flex:1 1 220px;min-height:52px;border:1px solid var(--ink);border-radius:0;padding:10px 14px;font:350 16px var(--fb);color:var(--ink);background:var(--white)}
+.save input:focus{outline:2px solid var(--cyan);outline-offset:1px}
+.save .go{min-height:52px}
+#msg{margin:0;font-size:15px;color:var(--g60);min-height:1.4em}
+</style>
 <style>
 #game{padding-top:28px}
 .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;color:var(--ink)}
@@ -150,7 +172,13 @@ main{max-width:960px;margin:0 auto;padding:0 16px 56px}
   <div class="body"><h2 class="rank" id="rk"></h2><p id="rkt"></p></div>
   <div class="stats lb" id="sts"></div>
  </div>
- <div class="row"><button class="go" id="again">Fly again</button></div>
+ <form class="save" id="saveform">
+  <label for="pname">Add your score to the leaderboard</label>
+  <div class="f"><input id="pname" maxlength="40" autocomplete="name" placeholder="Your name"><button class="go" id="savebtn" type="submit">Save my score</button></div>
+  <p id="msg" aria-live="polite"></p>
+ </form>
+ <div class="row"><button class="go ghost" id="again">Fly again</button></div>
+ <div class="lbd"><h2>Leaderboard</h2><div id="lb2"><p class="empty">Loading scores</p></div></div>
  <div class="miss" id="ms"></div>
 </section>
 </main>
@@ -202,13 +230,56 @@ function answer(ok,btn,good,timeout){
 }
 const ranks=[[.9,'Captain','You could brief the whole company on Silver Air history.'],[.7,'First Officer','Strong showing. A few more hours in the logbook and you are in the left seat.'],[.5,'Cabin Lead','Solid knowledge with a few gaps to close on the next flight.'],[.3,'Ground Crew','You know your way around the ramp. Time for some ground school.'],[0,'Student Pilot','Everyone starts somewhere. Fly again and you will be soloing soon.']];
 function finish(){
+ saved=false;$('savebtn').disabled=false;$('savebtn').textContent='Save my score';$('msg').textContent='';loadBoard();
  show('end');$('hud').hidden=true;window.scrollTo(0,0);const p=right/set.length;const r=ranks.find(x=>p>=x[0]);
  $('fs').textContent=score;$('rk').textContent=r[1];$('rkt').textContent=r[2];
  $('sts').innerHTML=[['Correct',`${right}/${set.length}`],['Best streak',best],['Accuracy',Math.round(p*100)+'%']].map(([a,b])=>`<div><b>${b}</b>${a}</div>`).join('');
  $('ms').innerHTML=miss.length?'<h2>Review the Ones You Missed</h2><ol>'+miss.map(()=>'<li></li>').join('')+'</ol>':'';
  $('ms').querySelectorAll('li').forEach((li,k)=>{const m=miss[k];li.append(m[1]);const s=document.createElement('span');s.textContent=m[2][0];li.append(s)});
 }
+const API='https://yosioojtuzvchvzdmrpt.supabase.co/rest/v1/rpc/',KEY='sb_publishable_mhy1c4zWbhn1IYxFAEvxqA_au3Z8ARf';
+async function rpc(fn,body){
+ const r=await fetch(API+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
+ if(!r.ok){let m='';try{m=(await r.json()).message||''}catch(e){}throw new Error(m||String(r.status))}
+ const t=await r.text();return t?JSON.parse(t):null;
+}
+let board=[],mine=null,saved=false;
+function draw(){
+ ['lb1','lb2'].forEach(id=>{
+  const box=$(id);box.textContent='';
+  if(!board.length){const p=document.createElement('p');p.className='empty';p.textContent='No scores yet. Be the first on the board.';box.append(p);return}
+  const ol=document.createElement('ol');
+  board.forEach((r,k)=>{
+   const li=document.createElement('li');if(k<3)li.className='top';
+   if(mine&&r.name.toLowerCase()===mine.toLowerCase())li.classList.add('me');
+   [['n',String(k+1)],['p',r.name],['c',r.correct+' of '+r.total],['s',String(r.score)]].forEach(([c,t])=>{const e=document.createElement('span');e.className=c;e.textContent=t;li.append(e)});
+   ol.append(li);
+  });
+  box.append(ol);
+ });
+}
+async function loadBoard(){
+ try{board=await rpc('trivia_top',{p_limit:10})||[];draw()}
+ catch(e){['lb1','lb2'].forEach(id=>{$(id).innerHTML='<p class="empty">The leaderboard is not available right now.</p>'})}
+}
+try{$('pname').value=localStorage.getItem('sa_trivia_name')||''}catch(e){}
+$('saveform').addEventListener('submit',async e=>{
+ e.preventDefault();if(saved)return;
+ const name=$('pname').value.trim().replace(/\s+/g,' ');
+ if(!name){$('msg').textContent='Type your name first.';$('pname').focus();return}
+ $('savebtn').disabled=true;$('msg').textContent='Saving';
+ try{
+  await rpc('trivia_submit',{p_name:name,p_score:score,p_correct:right,p_total:set.length,p_streak:best});
+  saved=true;mine=name;try{localStorage.setItem('sa_trivia_name',name)}catch(e){}
+  $('msg').textContent='Saved. Your best score is the one that shows on the board.';
+  $('savebtn').textContent='Saved';await loadBoard();
+ }catch(err){
+  $('savebtn').disabled=false;
+  $('msg').textContent=/slow_down/.test(err.message)?'Lots of people are saving right now. Try again in a minute.':/bad_name/.test(err.message)?'Please use a name between 1 and 40 characters.':'That did not save. Check your connection and try again.';
+ }
+});
 $('play').onclick=start;$('again').onclick=start;
+loadBoard();
 $('nx').onclick=()=>{i++;if(i<set.length)ask();else finish()};
 document.addEventListener('keydown',e=>{if($('game').hidden)return;const k='abcd1234'.indexOf(e.key.toLowerCase());if(k>=0&&!locked){const b=$('ans').querySelectorAll('button')[k%4];b&&b.click()}});
 }
